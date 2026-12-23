@@ -60,5 +60,5 @@ export const shareMeta = (key: string, alt: string, o: { title?: string; descrip
 };
 
 // 서치어드바이저(네이버)·서치콘솔(구글) 소유확인 — content 값만. 도메인이 정해진 뒤 받는다(지금은 비워 둠)
-export const NAVER_VERIFY = '3a825220e2085fb55e189399b66d6d1d2ad789d5';
+export const NAVER_VERIFY = '1ef7799492bbc9dcdf02d453e8284afd33edee82';
 export const GOOGLE_VERIFY = 'j7BvQ5VTUVhWMyatUEHRYOZWS45XfwECG7J3AB05sJ0';

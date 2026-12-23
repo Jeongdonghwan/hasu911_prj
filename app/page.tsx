@@ -11,4 +11,4 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   ...shareMeta('home', `${BRAND} - 하수구막힘·싱크대막힘·변기막힘`, { title: T, description: D, url: '/' }),
 };
-export default function Page() { return <Home />; }
+export default function Page() { return <Home title={T} description={D} />; }

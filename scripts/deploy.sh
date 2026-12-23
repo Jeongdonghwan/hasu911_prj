@@ -1,23 +1,22 @@
 #!/usr/bin/env bash
-# 빌드 결과(out/)만 deploy 브랜치로 올린다. 도메인·서버·저장소는 아직 미정(SITE.md) — 정해진 뒤에 쓴다.
-#   bash scripts/deploy.sh <https://도메인>
-# 열 묶음은 날짜로 정한다(data/drip.json 의 launch — 비어 있으면 1번 묶음). 새로 쓴 글(content/pages)이 있는 쪽만 열린다.
+# 빌드 결과(out/)만 deploy 브랜치로 올린다.   bash scripts/deploy.sh [https://www.risenergy.kr]
+# 열리는 페이지 = data/open.json 의 공개 값이 true 인 것(동 페이지는 content/dong 글도 있어야 한다). 나머지는 postbuild 가 out/ 에서 지운다(TEST-RISENERGY.md)
 set -euo pipefail
-URL=${1:?https://도메인}
+URL=${1:-https://www.risenergy.kr}
 cd "$(dirname "$0")/.."
 PY=$(command -v python3 || command -v python)
 $PY -I scripts/make_og.py   # og 이미지(public/og, git 제외): 없는 것만
 rm -rf out
 SITE_URL=$URL npx next build
-rm -rf out/qna/_none  # Q&A 0편일 때 빌드용 자리표시
 grep -q "$URL" out/sitemap.xml || { echo "sitemap에 도메인이 없음"; exit 1; }
-$PY -I scripts/postbuild.py out   # sitemap 나누기·llms.txt
+$PY -I scripts/postbuild.py out   # 비공개 지우기·링크 점검·본문 해시 lastmod·시도별 사이트맵
+$PY -I scripts/dong_check.py out  # 동 이름을 뺀 본문 겹침 — 한도를 넘는 동이 있으면 멈춘다(그 동의 공개 값을 false 로)
 # 열린 페이지가 쓰는 og 이미지만 남긴다 (안 열린 키워드 파일명 노출·용량 방지)
 $PY -I - <<'PY'
 import json
 from pathlib import Path
 out = Path('out')
-keep = {'home', 'area', 'cases', 'service', 'qna', 'about'}
+keep = {'home'}
 for f in out.rglob('index.html'):
     keep.add('-'.join(f.parent.relative_to(out).parts))
 n = 0

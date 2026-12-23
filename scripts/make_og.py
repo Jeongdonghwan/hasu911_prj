@@ -98,13 +98,20 @@ def main():
            '역류': '하수구·배수구 역류', '욕실': '욕실·세면대 배수구 막힘', '악취': '하수구 냄새·악취', '트랩': '하수구 트랩', '업체': '하수구 뚫는 업체'}  # lib/svc.ts SVC 이름
     written = lambda slug: (ROOT / 'content' / 'pages' / f'{slug}.json').exists()
     SUB = '관통기 · 배관 내시경 · 고압세척'
+    ab = json.loads((ROOT / 'data' / 'ab.json').read_text(encoding='utf-8'))   # A 주소(/app/klass/<번호>) — 그 번호의 묶음 대표 키워드로
+    AB_W = {1: '하수구막힘·배수구막힘', 2: '싱크대막힘·변기막힘'}
     jobs = [('home', '하수구막힘·싱크대막힘·변기막힘', '원주 · 안동 · 상주 · 제천 · 문경 · 영주'),
-            ('area', '방문 지역', '시·군 9곳 · 읍·면·동별'),
-            ('cases', '작업 사진', SUB),
+            ('app-explorer', '동네 찾기', '시·군 9곳 · 읍·면·동별'),
+            ('area', '지역별 하수구', '시·군 9곳 · 읍·면·동별'),
+            ('app-board-keys', '현장 사례', SUB),
+            ('app-klass-17324', '하수구막힘 원인과 배관청소', SUB),
+            ('app-contract-privacy', '배관청소 비용과 작업 순서', SUB),
             ('service', '하수구·싱크대·변기 막힘 작업', SUB),
             ('about', f'{BRAND} 소개', SUB),
             ('qna', '자주 묻는 질문', '하수구 · 싱크대 · 변기 막힘')] + \
            [(f"area-{P['city']}" if P['kind'] == '시' else f"area-{P['city']}-{P['name']}", f"{P['key']} 하수구·싱크대·변기 막힘", P['admin']) for P in places.values()] + \
+           [(f"app-klass-{v['no']}", f"{k} {AB_W[v['a']]}", places[k]['admin']) for k, v in {**ab['city'], **ab['dong']}.items()] + \
+           [(f'app-board-keys-{f.stem}', json.loads(f.read_text(encoding='utf-8'))['title'], '현장 사례 · 증상별 작업 방법') for f in sorted((ROOT / 'content' / 'board').glob('[0-9]*.json'))] + \
            [(f'service-{k}', v, SUB) for k, v in svc.items()] + \
            [(p['slug'], p['kw'], '막힌 자리 확인 뒤 작업 · 전화 문의') for p in pages if p['wave'] <= wave and written(p['slug'])] + \
            [(f'qna-{s}', t, '자주 묻는 질문') for s, t in blog_posts('qna', 'q')]

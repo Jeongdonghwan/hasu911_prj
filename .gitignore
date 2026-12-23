@@ -9,3 +9,7 @@ public/og/
 .shots/
 .env*
 source/photos_raw/
+
+# 점검 보고서·교차 점검 기록(사업자 정보가 인용될 수 있어 저장소에 넣지 않는다)
+CHECK-REPORT-DATA.md
+CROSS-CHECK.md

@@ -1,11 +1,12 @@
 import { SITE_URL, SITE_NAME, BRAND, CONTACT, BUSINESS, AREAS, UPDATED } from './site';
 import { PLACES } from './data';
+import { isLive } from './links';
 import { existsSync } from 'fs';
 import { join } from 'path';
 
 // ListItem 썸네일(필수 — site-launch 체크리스트) — 그 페이지 og 카드: 경로의 칸을 '-' 로 이은 이름(/area/영주/풍기읍/ → /og/area-영주-풍기읍.jpg, /<slug>/ → /og/<slug>.jpg).
 // 파일이 실제로 있을 때만 붙인다(없는 이미지 주소는 넣지 않는다)
-export const ogKeyOf = (encodedPath: string) => decodeURIComponent(encodedPath).split('/').filter(Boolean).join('-') || 'home';
+export const ogKeyOf = (encodedPath: string) => decodeURIComponent(encodedPath.split('?')[0]).split('/').filter(Boolean).join('-') || 'home';
 const withOg = (li: Record<string, unknown>) => {
   if (li.image || typeof li.url !== 'string') return li;
   const key = ogKeyOf(li.url.slice(SITE_URL.length));
@@ -52,7 +53,7 @@ export const webSiteJsonLd = () => ({
 export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: i === 0 ? BRAND : it.name, item: `${SITE_URL}${it.path}` })),
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: i === 0 ? BRAND : it.name, ...(isLive(it.path) ? { item: `${SITE_URL}${it.path}` } : {}) })),   // 닫힌 칸은 주소 없이(화면 Crumbs 와 같다)
 });
 
 export const faqJsonLd = (faqs: { q: string; a: string }[]) => ({

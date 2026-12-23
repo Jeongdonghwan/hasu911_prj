@@ -2,8 +2,11 @@
   python -I scripts/rss_posts.py out
 네이버 서치어드바이저 RSS 가이드: 각 항목에 '일부가 아닌 모든 내용'을 넣고, RSS 는 많은 수의 주소를 담는 용도가 아니다(주소 목록은 사이트맵).
 - 항목 = 블로그 글(/blog/) 최신 50편. 글이 없는 사이트는 원래 RSS 의 앞 50개 페이지.
-- description = 그 페이지 <article>(없으면 <main>) 본문 전체. 본문을 못 읽은 항목은 뺀다.
+- description = 그 페이지 <main>(없으면 <article>) 본문 전체. 본문을 못 읽은 항목은 뺀다.
 이 파일의 원본은 ~/.claude/skills/site-launch/scripts/rss_posts.py — 저장소마다 scripts/ 에 같은 내용으로 둔다.
+이 사이트만 다른 점(2026-12-23, 교차 점검 지적): 이 사이트의 <article> 은 번호 절만 감싸고 핵심 요약·작업 비교 표·세대와 건물 표·FAQ 는 그 밖(<main> 안)에 있어서
+<article> 만 읽으면 화면 본문의 절반만 실렸다. 그래서 <main> 을 읽고, 표는 줄마다 한 문단(칸은 ' | '), 정보 칸(dl)은 목록, FAQ 질문은 h3 으로 옮긴다.
+빼는 것: 경로(nav)·사진(figure)·전화 버튼·'이어서 보기' 링크 묶음(ray-rel) — 글이 아니라 이동용이다.
 """
 import email.utils, os, re, sys, urllib.parse
 
@@ -12,9 +15,14 @@ KEEP = re.compile(r'(?is)<(/?)(h2|h3|p|ul|ol|li)\b[^>]*>')
 
 
 def body_html(page):
-    m = re.search(r'(?is)<article\b[^>]*>(.*?)</article>', page) or re.search(r'(?is)<main\b[^>]*>(.*?)</main>', page)
+    m = re.search(r'(?is)<main\b[^>]*>(.*?)</main>', page) or re.search(r'(?is)<article\b[^>]*>(.*?)</article>', page)
     if not m: return ''
     h = re.sub(r'(?is)<(script|style|svg|form|nav|figure|aside|button)\b.*?</\1>', '', m.group(1))
+    h = re.sub(r'(?is)<section class="ray-rel".*?</section>|<a class="hc-call".*?</a>', '', h)   # 이어서 보기 링크 묶음·전화 버튼
+    for a, b in ((r'</t[hd]>\s*(?=<t[hd]\b)', ' | '), (r'<tr\b[^>]*>|<h1\b[^>]*>', '<p>'), (r'</tr>|</h1>', '</p>'),          # 표 한 줄 = 한 문단
+                 (r'<dl\b[^>]*>', '<ul>'), (r'</dl>', '</ul>'), (r'<dt\b[^>]*>', '<li>'), (r'</dt>', ': '), (r'</dd>', '</li>'),   # 정보 칸 = 목록
+                 (r'<summary\b[^>]*>', '<h3>'), (r'</summary>', '</h3>')):                                                       # FAQ 질문
+        h = re.sub('(?i)' + a, b, h)
     h = re.sub(r'(?i)</span>', ' ', h)   # 번호 span 뒤 글자가 붙지 않게
     h = KEEP.sub(lambda t: f'\x00{t.group(1)}{t.group(2).lower()}\x01', h)      # 남길 태그만 표시해 두고
     h = re.sub(r'(?s)<[^>]+>', '', h).replace('\x00', '<').replace('\x01', '>')  # 나머지 태그는 글자만 남김
@@ -60,6 +68,9 @@ def demo():
     assert new.index('%EC%83%88') < new.index('%EC%98%9B') and '<h2>제목</h2><p>가' in new and '>x<' not in new and '링크' in new and 'class=' not in new
     new, _, after, is_post = rewrite('<rss><channel>' + it('/키/') + '</channel></rss>', pages.get)
     assert after == 1 and not is_post and '<![CDATA[<p>가' in new                                                       # 글 없는 사이트는 페이지
+    b = body_html('<main><h1>제</h1><article><p>절</p></article><dl><div><dt>칸</dt><dd>값</dd></div></dl><table><tr><th>가</th><td>나</td></tr></table>'
+                  '<details open><summary>질문<i></i></summary><p>답</p></details><section class="ray-rel"><a href="/">링크</a></section><a class="hc-call" href="tel:1">전화</a></main>')
+    assert b == '<p>제</p><p>절</p><ul><li>칸: 값</li></ul><p>가 | 나</p><h3>질문</h3><p>답</p>', b                          # 요약·표·FAQ 가 들어가고 링크 묶음·전화 버튼은 빠짐
     print('demo ok')
 
 

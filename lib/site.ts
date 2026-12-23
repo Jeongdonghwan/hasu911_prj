@@ -1,7 +1,14 @@
 // 사이트 설정 — 연락처·도메인은 이 파일만 고치면 전 페이지에 반영된다.
 // 근거: source/FACTS.md (사업자등록 내용·현장 사진 21장, 2026-12-22). 영업 시간·가격·경력은 확인하지 않아 적지 않는다.
 
-export const SITE_URL = process.env.SITE_URL || 'https://hasu911.example'; // 도메인 미정 — 정해지면 여기와 data/drip.json 의 siteUrl 을 같이 바꾼다
+export const SITE_URL = process.env.SITE_URL || 'https://www.risenergy.kr'; // 대표 주소는 www (TEST-RISENERGY.md)
+// 네이버에 남아 있는 예전 주소 — 글자 그대로 쓴다(끝에 / 없음, 쿼리 포함). 링크는 <a> 로만(Next Link 는 / 를 붙인다)
+export const OLD = {
+  guide: '/app/klass/17324',
+  privacy: '/app/contract/privacy',
+  find: '/app/explorer?type=klass',
+  cases: '/app/board/keys?boardKey=85b4e6d3-46e8-42c7-bbb7-f779985332e6',
+};
 export const BRAND = '하수대장911';
 export const SITE_NAME = BRAND;
 
@@ -32,7 +39,7 @@ const kstToday = (process.env.BUILD_DATE || new Date(Date.now() + 9 * 3600e3).to
 export const OPEN_WAVE = Number(process.env.OPEN_WAVE) ||
   (drip.launch ? Math.max(1, Math.min(drip.maxWave, Math.floor((Date.parse(kstToday) - Date.parse(drip.launch)) / 864e5 / drip.everyDays) + 1)) : 1);
 
-export const UPDATED = '2026-12-22'; // 본문 개정일 — 본문·title·h1 을 바꾼 날 올린다(sitemap lastmod·화면 '최종 수정'·dateModified 가 여기서 나온다)
+export const UPDATED = '2026-12-23'; // 본문 개정일 — 본문·title·h1 을 바꾼 날 올린다(sitemap lastmod·화면 '최종 수정'·dateModified 가 여기서 나온다)
 
 export const tel = `tel:${CONTACT.phone.replace(/[^0-9]/g, '')}`;
 export const absUrl = (path: string) => `${SITE_URL}${path}`;

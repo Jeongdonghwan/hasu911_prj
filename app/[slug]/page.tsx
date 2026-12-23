@@ -12,7 +12,7 @@ export const dynamicParams = false;
 
 // 새로 쓴 글(content/pages)이 있고 묶음이 열린 페이지만 생성
 export function generateStaticParams() {
-  return OPEN_PAGES.map((p) => ({ slug: p.slug }));
+  return OPEN_PAGES.length ? OPEN_PAGES.map((p) => ({ slug: p.slug })) : [{ slug: '_none' }]; // 0쪽이면 빌드용 자리표시 — postbuild 가 지운다
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {

@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[slug]","\u002Fapp\u002Fboard\u002Fkeys\u002F[no]","\u002Fapp\u002Fklass\u002F[no]","\u002Farea\u002F[city]","\u002Farea\u002F[city]\u002F[dong]","\u002Fqna\u002F[slug]","\u002Fservice\u002F[svc]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

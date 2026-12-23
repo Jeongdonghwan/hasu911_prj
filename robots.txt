@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /*?_rsc=
+Disallow: /*/index.txt
+Sitemap: https://www.risenergy.kr/sitemap.xml
+Sitemap: https://www.risenergy.kr/sitemap-gangwon.xml
+Sitemap: https://www.risenergy.kr/sitemap-gyeongbuk.xml
+Sitemap: https://www.risenergy.kr/sitemap-chungbuk.xml

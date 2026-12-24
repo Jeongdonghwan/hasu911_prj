@@ -23,10 +23,14 @@ export const IconPhone = () => <Svg d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 
 export const IconArrow = () => <Svg d="M5 12h14M13 6l6 6-6 6" size={16} />;
 export const IconChat = () => <Svg d="M21 11.5a8.4 8.4 0 0 1-9 8.3 9.6 9.6 0 0 1-3.3-.6L3 21l1.6-4.5A8 8 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.3 8.4 8.4 0 0 1 9 8.3z" />;
 
-// 버튼은 전화 하나(문의 폼·문자·분석 도구 없음 — TEST-RISENERGY.md)
+// 버튼은 전화와 문자(같은 번호 sms: — 손님이 자기 문자 앱에서 사진을 붙여 보낸다. 사이트가 받는 정보는 없다). 2026-12-24 사용자 지시. 문의 폼·분석 도구 없음
+export const SmsBtn = ({ className = '' }: { className?: string }) => (
+  <a className={`hc-call hc-sms ${className}`.trim()} href={sms}><span className="hc-ico"><IconChat /></span><span><small>문자로</small><b>사진 상담</b></span></a>
+);
 export const HeroCta = () => (
   <div className="hero-cta">
     <a className="hc-call" href={tel}><span className="hc-ico"><IconPhone /></span><span><small>전화 문의</small><b>{CONTACT.phone}</b></span></a>
+    <SmsBtn />
   </div>
 );
 export const Actions = ({ children }: { children?: React.ReactNode }) => <div className="actions"><HeroCta />{children}</div>;

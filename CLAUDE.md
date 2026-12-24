@@ -9,7 +9,7 @@
 - 구조(2026-12-23 바뀜): 같은 동에 글 두 편. A = 메인 → 동네 찾기(`/app/explorer?type=klass`) → `/app/klass/<시 번호>` → `/app/klass/<번호>`, B = 메인 → 지역별 하수구(`/area/`) → `/area/<시군>/` → `/area/<시군>/<읍면동>/`. 키워드는 소제목. 본문은 `content/ab/<시군>-<동>-<묶음>.json`(`scripts/write_ab.md`), 현장 사례 게시글은 `content/board/<번호>.json` → `/app/board/keys/<번호>`. (`content/dong/*.json` 은 예전 한 편짜리 글.)
 - 공개 여부는 `data/open.json`(페이지마다 true/false). true + 글이 있는 것만 열린다. 2026-12-23 바뀜: **지금은 로컬 점검용으로 동 글 100편·게시글 30편·시 페이지·목록이 전부 켜져 있다(빌드 142쪽). 배포 전에는 묶음 1만 켜서 다시 빌드한다** — 순서는 TEST-RISENERGY.md "배포 전에 할 일".
 - 키워드 5,499개(`data/site-pages.json`)와 `/[slug]/`·`/service/`·`/qna/`·`/about/` 코드는 남아 있지만 공개 값이 false 라 빌드 결과에서 지워진다.
-- 전화 010-3022-0070 하나뿐. 버튼은 전화 하나(2026-12-23 바뀜 — 문자(`sms:`) 버튼·문의 폼·분석 도구는 넣지 않는다, TEST-RISENERGY.md).
+- 전화 010-3022-0070 하나뿐. 버튼은 전화와 문자 사진 상담(같은 번호 `sms:`, 2026-12-24 사용자 지시). 문의 폼·분석 도구는 넣지 않는다(TEST-RISENERGY.md).
 - 서버·저장소·오픈일 미정. 172.237.20.244 서버에는 올리지 않는다. nginx 설정 `deploy/nginx-risenergy.conf` 는 돌려 보지 못했다 — 올린 뒤 파일 맨 위의 curl 예와 `legacy_check.py` 로 확인한다.
 - 교차 점검 지적과 처리 결과: `CROSS-CHECK.md`.
 

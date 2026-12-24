@@ -9,7 +9,7 @@ import { getQnas, qnaPath } from '../lib/qna';
 import { BRAND, CONTACT, OLD, tel } from '../lib/site';
 import { faqJsonLd, itemListJsonLd, webPageJsonLd } from '../lib/jsonld';
 import { isLive } from '../lib/links';
-import { CaseImg, IconArrow, IconPhone, JsonLd, LogoMark, casesByTag } from './Common';
+import { SmsBtn, CaseImg, IconArrow, IconPhone, JsonLd, LogoMark, casesByTag } from './Common';
 
 const num = (n: number) => n.toLocaleString('ko-KR');
 
@@ -111,6 +111,7 @@ export function Home({ title, description }: { title: string; description: strin
             <p className="hx-lead">전화로 증상만 알려 주세요. 배관 내시경으로 막힌 자리를 확인하고, 금액은 작업 전에 말씀드립니다.</p>
             <p className="hx-btns">
               <a className="hc-call hx-call" href={tel}><span className="hc-ico"><IconPhone /></span><span><small>전화 문의</small><b>{CONTACT.phone}</b></span></a>
+              <SmsBtn />
             </p>
           </div>
           <figure className="hx-vis">

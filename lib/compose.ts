@@ -198,7 +198,7 @@ const byPlace = new Map<string, Page[]>();
 for (const x of ALL_PAGES) (byPlace.get(x.place) || byPlace.set(x.place, []).get(x.place)!).push(x);
 function desc80(p: Page, P: Place): string {
   const rels: string[] = [];
-  for (const x of rotate((byPlace.get(p.place) || []).filter((y) => y.service === p.service && y.slug !== p.slug), p.slug, 'desc')) {
+  for (const x of rotate((byPlace.get(p.place) || []).filter((y) => y.service === p.service && y.slug !== p.slug && !/교체|변기설치|정화조/.test(y.word)), p.slug, 'desc')) {   // 하는지 확인 안 된 작업 낱말은 다른 쪽의 설명에 넣지 않는다
     if ([p.word, ...rels].some((y) => y.includes(x.word) || x.word.includes(y))) continue;
     rels.push(x.word);
   }

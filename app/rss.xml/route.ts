@@ -1,6 +1,6 @@
 // out/rss.xml — 네이버 서치어드바이저 제출용. Q&A(발행 시각) + 열린 키워드 페이지(pubDate 없음, 최근 묶음부터 1,000개)
 import { SITE_URL, SITE_NAME, AREAS } from '../../lib/site';
-import { OPEN_PAGES, POSTS, Side, boardPath, abDoc, bundleOf, sideEnc, topDongs, pageEncodedPath, pub } from '../../lib/data';
+import { OPEN_PAGES, kwOpenedOn, POSTS, Side, boardPath, abDoc, bundleOf, sideEnc, topDongs, pageEncodedPath, pub } from '../../lib/data';
 import lastmod from '../../data/lastmod.json';
 import { abMeta } from '../../lib/meta';
 import { ray } from '../../lib/compose';
@@ -14,9 +14,10 @@ const item = (title: string, link: string, desc: string, date?: string) =>
 
 export function GET() {
   const qnas = (pub('/qna/') ? getQnas() : []).map((x) => item(x.title, `${SITE_URL}${qnaEncodedPath(x)}`, x.description, x.date));
-  const items = [...OPEN_PAGES].sort((a, b) => b.wave - a.wave || a.no - b.no).slice(0, 1000).map((p) => {
+  // 키워드 글은 새로 열린 날 순서로 50편까지, 맨 앞에(하루 100편씩 열린다 — scripts/kw_publish.py). pubDate = 연 날
+  const items = [...OPEN_PAGES].sort((a, b) => kwOpenedOn(b.slug).localeCompare(kwOpenedOn(a.slug)) || a.no - b.no).slice(0, 50).map((p) => {
     const r = ray(p);
-    return item(r.title, `${SITE_URL}${pageEncodedPath(p)}`, r.description);
+    return item(r.title, `${SITE_URL}${pageEncodedPath(p)}`, r.description, kwOpenedOn(p.slug));
   });
   // RSS 표준(site-launch): 최신 50편 이하 · description 은 본문 전체(scripts/rss_posts.py 가 배포 때 채운다) · pubDate.
   // 50편 = 현장 사례 게시글 30 + 동 글 A 10 · B 10(같은 동의 두 편을 번갈아 — A·B 같은 수, 메인 ItemList 와 같은 동). 나머지 주소는 사이트맵에 있다.
@@ -28,7 +29,7 @@ export function GET() {
   const posts = POSTS.map((p) => it(p.title, `${SITE_URL}${boardPath(p.no)}`, p.desc));   // 현장 사례 게시글
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>${esc(SITE_NAME)}</title><link>${SITE_URL}/</link><description>${esc(`${AREAS.join('·')} 하수구막힘·싱크대막힘·변기막힘·고압세척 ${SITE_NAME}`)}</description><language>ko</language>
-${[...posts, ...dongs, ...qnas, ...items].join('\n')}
+${[...items, ...posts, ...dongs, ...qnas].slice(0, 50).join('\n')}
 </channel></rss>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 }

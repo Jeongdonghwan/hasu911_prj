@@ -97,3 +97,10 @@ seo-experiment 의 "만료 도메인은 하지 않는다"는 이 사이트에 �
 - 그 뒤 `bash scripts/deploy.sh`(og → 빌드 → postbuild → 점검 → `rss_posts.py` → `slim.py`). 묶음 1만 켠 빌드에서는 메인 ItemList·RSS·llms.txt 의 동 글 수가 열린 수만큼으로 줄어든다(A·B 같은 수는 그대로).
 - 서버에 올린 뒤: `deploy/nginx-risenergy.conf` 맨 위의 curl 예와 `python -I scripts/legacy_check.py` 로 번호 주소 200·301·404 를 확인한다(로컬에서는 돌려 보지 못했다).
 - 묶음 2·3·4 는 오픈일 2·4·6일 뒤에 `open_batch.py N` → 다시 빌드·배포.
+
+## 키워드 글 — 키워드 개수만큼, 하루 100편 (2026-12-24 사용자 지시 — 위 "키워드 한 개에 한 쪽씩 만들지 않는다"는 이 절로 바뀜)
+- 키워드 5,499개(`data/site-pages.json`)마다 글 한 편: `content/pages/<slug>.json`(지침 `scripts/write_brief.md`, 소넷 작성 담당), 주소 `/<slug>/`.
+- 발행 순서 `data/kw_queue.json`(`scripts/kw_queue.py`): A·B 시험에 없는 시의 시 단위 → 시험 시(원주·안동·제천)의 시 단위 → 시험 동 50곳이 아닌 읍·면·동 → 시험 동 50곳 → 교체·설치·정화조 낱말. A·B 글과 같은 검색어인 쪽을 뒤로 미뤄 시험 기간에 맞붙지 않게 했다.
+- 공개: `data/kw_open.json`(slug → 공개일). `python -I scripts/kw_publish.py 100` 이 순서대로, 글이 있고 `x_written.ts` 를 통과한 것만 하루 100편에 날짜를 적는다(처음 여는 날 `/kw/` 공개 값도 켠다). 묶음(wave) 방식은 쓰지 않는다.
+- 자동 실행: `.github/workflows/daily.yml`(열기 → 빌드 → deploy 브랜치). **예약(schedule)은 주석으로 꺼 둔 상태** — 첫 100편 검수가 끝나면 켠다.
+- A·B 시험 글(klass·area 100편)과 그 공개 묶음(`data/batches.json`)은 그대로다.

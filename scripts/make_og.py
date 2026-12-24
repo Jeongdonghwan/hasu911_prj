@@ -94,6 +94,7 @@ def main():
         today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
         wave = status(drip, today)[0]
     wave = max(1, wave)
+    kw_open = json.loads((ROOT / 'data' / 'kw_open.json').read_text(encoding='utf-8'))   # 키워드 글은 공개일이 적힌 쪽만(2026-12-24)
     svc = {'하수구': '하수구 막힘', '싱크대': '싱크대 막힘', '변기': '변기 막힘', '고압세척': '고압세척·배관 청소', '배관': '배관 막힘·내시경', '배수구': '배수구 막힘',
            '역류': '하수구·배수구 역류', '욕실': '욕실·세면대 배수구 막힘', '악취': '하수구 냄새·악취', '트랩': '하수구 트랩', '업체': '하수구 뚫는 업체'}  # lib/svc.ts SVC 이름
     written = lambda slug: (ROOT / 'content' / 'pages' / f'{slug}.json').exists()
@@ -113,7 +114,7 @@ def main():
            [(f"app-klass-{v['no']}", f"{k} {AB_W[v['a']]}", places[k]['admin']) for k, v in {**ab['city'], **ab['dong']}.items()] + \
            [(f'app-board-keys-{f.stem}', json.loads(f.read_text(encoding='utf-8'))['title'], '현장 사례 · 증상별 작업 방법') for f in sorted((ROOT / 'content' / 'board').glob('[0-9]*.json'))] + \
            [(f'service-{k}', v, SUB) for k, v in svc.items()] + \
-           [(p['slug'], p['kw'], '막힌 자리 확인 뒤 작업 · 전화 문의') for p in pages if p['wave'] <= wave and written(p['slug'])] + \
+           [(p['slug'], p['kw'], '막힌 자리 확인 뒤 작업 · 전화 문의') for p in pages if p['slug'] in kw_open and written(p['slug'])] + \
            [(f'qna-{s}', t, '자주 묻는 질문') for s, t in blog_posts('qna', 'q')]
     jobs = [j for j in jobs if force or not (OUT / f'{j[0]}.jpg').exists()]
     bases = [base(p) for p in sorted((ROOT / 'public' / 'img').glob('w*.jpg'))] if jobs else []

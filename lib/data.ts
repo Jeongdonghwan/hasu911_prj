@@ -7,6 +7,7 @@ import casesData from '../data/cases.json';
 import openData from '../data/open.json';
 import nearData from '../data/near.json';
 import abData from '../data/ab.json';
+import kwOpenData from '../data/kw_open.json';
 import { OLD, OPEN_WAVE } from './site';
 
 export interface Page {
@@ -25,7 +26,10 @@ const hasWritten = (slug: string) => fs.existsSync(path.join(process.cwd(), 'con
 // 공개 여부 값(data/open.json) — 페이지마다 true/false. true 인 것만 빌드·링크·사이트맵에 들어간다(TEST-RISENERGY.md). 경로는 한글 그대로
 const OPEN = openData as Record<string, boolean>;
 export const pub = (p: string) => OPEN[p] === true;
-export const OPEN_PAGES = pub('/kw/') ? ALL_PAGES.filter((p) => p.wave <= OPEN_WAVE && hasWritten(p.slug)) : [];
+// 2026-12-24 바뀜(사용자 지시 "키워드 개수만큼, 하루 100개"): 묶음(wave) 대신 공개일이 적힌 쪽(data/kw_open.json — scripts/kw_publish.py 가 하루 100개씩 적는다)만 연다
+const KW_OPEN = kwOpenData as Record<string, string>;
+export const kwOpenedOn = (slug: string) => KW_OPEN[slug];
+export const OPEN_PAGES = pub('/kw/') ? ALL_PAGES.filter((p) => KW_OPEN[p.slug] && hasWritten(p.slug)) : [];
 const openSet = new Set(OPEN_PAGES.map((p) => p.slug));
 export const isOpen = (slug: string) => openSet.has(slug);
 

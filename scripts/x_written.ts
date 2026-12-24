@@ -58,4 +58,7 @@ for (let i = 0; i < ks.length; i++) for (let k = i + 1; k < ks.length; k++) {
 }
 console.log(`새 글 ${ks.length}편 · 쌍 최대 같은 문장 ${(mx * 100).toFixed(0)}%`);
 console.log(bad.length ? `미달 ${bad.length}\n` + bad.join('\n') : '미달 0');
+// 통과한 글의 slug → data/.kw_ok.json (scripts/kw_publish.py 가 읽는다)
+const failed = (kw: string) => bad.some((m) => m.startsWith(`${kw}:`) || m.includes(`: ${kw} ↔`) || m.endsWith(`↔ ${kw}`));
+fs.writeFileSync(path.join(process.cwd(), 'data', '.kw_ok.json'), JSON.stringify(fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((x) => x.replace(/\.json$/, '')).filter((slug) => { const p = getAnyPage(slug); return p && S.has(p.kw) && !failed(p.kw); })));
 process.exit(bad.length ? 1 : 0);

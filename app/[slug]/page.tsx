@@ -23,7 +23,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title: r.title,
     description: r.description,
-    keywords: kwJoin([p.kw, r.svc.name, ...wordsOfSvc(p.service).slice(0, 7)], [p.city, ...(p.dong ? [p.dong] : []), PLACES[p.city].admin.split(' ')[0]]),
+    keywords: kwJoin([p.kw, r.svc.name, ...wordsOfSvc(p.service).filter((w) => !/교체|변기설치|정화조/.test(w)).slice(0, 7)], [p.city, ...(p.dong ? [p.dong] : []), PLACES[p.city].admin.split(' ')[0]]),
     alternates: { canonical: url },
     ...shareMeta(p.slug, `${p.kw} - ${BRAND}`, { title: r.title, description: r.description, url }),
   };

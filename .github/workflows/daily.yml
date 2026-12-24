@@ -1,0 +1,36 @@
+# 매일 키워드 글 100편 열기 → 빌드 → deploy 브랜치 갱신 (PC 가 꺼져 있어도 돈다).
+# 여는 글 = data/kw_queue.json 순서로, 글이 있고 점검을 통과한 것만(scripts/kw_publish.py). 재고가 모자라면 있는 만큼만.
+# 서버는 deploy 브랜치를 받아 간다(서버 cron 의 git pull).
+name: daily-publish
+on:
+  workflow_dispatch:
+  # 첫 발행 전에는 꺼 둔다 — 검수가 끝나면 아래 두 줄의 # 을 지운다(한국 시각 06:10)
+  # schedule:
+  #   - cron: '10 21 * * *'
+permissions:
+  contents: write
+concurrency: daily-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-cjk && pip install -q pillow
+      - run: npm ci
+      - run: git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: 오늘 치 열기
+        run: python -I scripts/kw_publish.py 100
+      - name: 빌드하고 deploy 브랜치 갱신
+        env:
+          DEPLOY_REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: bash scripts/deploy.sh
+      - name: 공개 기록을 main 에 남기기
+        run: |
+          git add data/kw_open.json data/lastmod.json
+          git commit -q -m "자동 발행: $(TZ=Asia/Seoul date +%F)" || echo "바뀐 것 없음"
+          git push -q origin HEAD:main

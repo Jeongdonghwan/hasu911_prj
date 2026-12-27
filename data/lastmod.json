@@ -12,16 +12,16 @@
 "2026-12-24"
 ],
 "https://www.risenergy.kr/app/explorer?type=klass": [
-"76826fdf580779b5",
-"2026-12-24"
+"438165a4aa3d283a",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/board/keys?boardKey=85b4e6d3-46e8-42c7-bbb7-f779985332e6": [
 "142ce3fe971559a0",
 "2026-12-24"
 ],
 "https://www.risenergy.kr/area/": [
-"9ebe8d4950a954c1",
-"2026-12-24"
+"3cf3732f8553abdf",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/board/keys/1": [
 "0f6a669c2f0bf358",
@@ -144,131 +144,331 @@
 "2026-12-24"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/": [
-"d3f4bd7ca060dd57",
-"2026-12-24"
+"43f05457e9e6015e",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%AC%B8%EB%A7%89%EC%9D%8D/": [
+"3ee17a068d1c9fb2",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%98%B8%EC%A0%80%EB%A9%B4/": [
+"b0a7c32c733a3f53",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%B6%80%EB%A1%A0%EB%A9%B4/": [
+"2e63b22c9e25d28d",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%9D%A5%EC%97%85%EB%A9%B4/": [
-"2ea380ab26cb40e3",
-"2026-12-24"
+"2d1b127c9855ab68",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EC%8B%A0%EB%A6%BC%EB%A9%B4/": [
+"d18f3e888266fdc1",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EC%A4%91%EC%95%99%EB%8F%99/": [
+"aeee1004dfe617c3",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EA%B0%9C%EC%9A%B4%EB%8F%99/": [
+"5d9cae6cd59fdcfd",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%AA%85%EB%A5%9C2%EB%8F%99/": [
-"485ee2850bad1c6a",
-"2026-12-24"
+"5ae3b553102bae4b",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%8B%A8%EA%B5%AC%EB%8F%99/": [
+"0c7b07f898ee1850",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EC%9D%BC%EC%82%B0%EB%8F%99/": [
-"817f10823b3f0656",
-"2026-12-24"
+"b41778a7060ae2bc",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%95%99%EC%84%B1%EB%8F%99/": [
-"5c0fcc05d9679af0",
-"2026-12-24"
+"d1aa6b0338d167a4",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%8B%A8%EA%B3%84%EB%8F%99/": [
-"bb08b00826ede465",
-"2026-12-24"
+"a29bc301db394aa7",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EC%9A%B0%EC%82%B0%EB%8F%99/": [
+"8a3a0d5e60b79b2c",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%83%9C%EC%9E%A51%EB%8F%99/": [
-"cbbae8123548123a",
-"2026-12-24"
+"adc97d0daa6a5cdd",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%83%9C%EC%9E%A52%EB%8F%99/": [
+"9c4c4171fc70c0ab",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%B4%89%EC%82%B0%EB%8F%99/": [
+"7a93479a3dceba99",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%ED%96%89%EA%B5%AC%EB%8F%99/": [
+"663d4c42f283b793",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%AC%B4%EC%8B%A4%EB%8F%99/": [
+"f11185505c1a23a9",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%9B%90%EC%A3%BC/%EB%B0%98%EA%B3%A1%EA%B4%80%EC%84%A4%EB%8F%99/": [
-"5aa2f457d91714ed",
-"2026-12-24"
+"9260251b7138d622",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/": [
-"d341bf60d0b359e4",
-"2026-12-24"
+"750fbbb935c85000",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%ED%92%8D%EC%82%B0%EC%9D%8D/": [
+"05a3bd072d1a57e9",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%84%9C%ED%9B%84%EB%A9%B4/": [
-"01fad1523b4068ea",
-"2026-12-24"
+"0fa9960ee27b88ca",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%ED%92%8D%EC%B2%9C%EB%A9%B4/": [
+"6a3ec4a6b031bd25",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%A4%91%EA%B5%AC%EB%8F%99/": [
+"6447517d55085c7f",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EB%AA%85%EB%A5%9C%EB%8F%99/": [
+"608d7fad1fe4b8bb",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%9A%A9%EC%83%81%EB%8F%99/": [
+"0f89f4e77037d368",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%ED%8F%89%ED%99%94%EB%8F%99/": [
+"18547982fba1b356",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%95%88%EA%B8%B0%EB%8F%99/": [
+"2c24a95fe322c37d",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%98%A5%EB%8F%99/": [
-"fb6940146cd237ca",
-"2026-12-24"
+"1b930cc2855e8a44",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%95%88%EB%8F%99/%EC%86%A1%ED%95%98%EB%8F%99/": [
-"d98dff78c34dd5af",
-"2026-12-24"
+"b682dc4553dc836a",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/": [
-"52ecb70b89d9d45e",
-"2026-12-24"
+"1453364ae4d66211",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EB%B4%89%EC%96%91%EC%9D%8D/": [
-"ef80ac14f24f44e7",
-"2026-12-24"
+"4287b704f856bb9a",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EB%B0%B1%EC%9A%B4%EB%A9%B4/": [
+"09515ce73cff4b1e",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EC%86%A1%ED%95%99%EB%A9%B4/": [
+"3c2d330af0395f73",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EA%B5%90%EB%8F%99/": [
+"b367b13e851daf97",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EC%A4%91%EC%95%99%EB%8F%99/": [
+"581a7853c9952314",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EC%9A%A9%EB%91%90%EB%8F%99/": [
+"f977147aad1413ce",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EC%8B%A0%EB%B0%B1%EB%8F%99/": [
-"4e94a09e5240be7c",
-"2026-12-24"
+"ada1e1313d24dcbd",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%EC%B2%AD%EC%A0%84%EB%8F%99/": [
-"430c25fa60386b83",
-"2026-12-24"
+"def05a48848f0cf0",
+"2026-12-27"
+],
+"https://www.risenergy.kr/area/%EC%A0%9C%EC%B2%9C/%ED%99%94%EC%82%B0%EB%8F%99/": [
+"ac2dd9581ec31206",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17350": [
-"7e3742798fc0bd3e",
-"2026-12-24"
+"3c7a56aad619bd1a",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17351": [
-"382e41b1506410ce",
-"2026-12-24"
+"4c19cc9209abf771",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17352": [
-"9be284e1e9a7ae9c",
-"2026-12-24"
+"844ba1e6ab90d720",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17299": [
+"d8d395252b5660f6",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17300": [
+"040e13f9478f0c82",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17304": [
-"696c4e7ef5d6ea24",
-"2026-12-24"
+"9a9fffb03bd2faca",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17306": [
+"921ab80183804d8f",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17307": [
-"837b160eb95d689f",
-"2026-12-24"
+"b130f1f5cfbdb321",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17308": [
-"d42274762ab93dbb",
-"2026-12-24"
+"f3bd9ae5c5c421c4",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17309": [
-"9dfdbb00a7cd4ca1",
-"2026-12-24"
+"a6ccb1ca42721624",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17310": [
+"3f868ea51032f045",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17311": [
-"600929b8718ce590",
-"2026-12-24"
+"1139a3c5f0ca65dc",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17313": [
+"3fc35ad73e8f44bd",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17314": [
+"1fc1299430ee5dd8",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17315": [
+"9e88eff947e5130a",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17316": [
+"4dcfaeaa311348a0",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17317": [
+"30934c5776dbd7e7",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17318": [
+"f767ddff56930b4b",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17319": [
+"73749800f0c72dc0",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17322": [
-"fe36a4b87cc3180c",
-"2026-12-24"
+"34b9c852e232eff9",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17323": [
-"de9228e3c4e2ae95",
-"2026-12-24"
+"78089a998e4b907a",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17326": [
+"93a1b51a3c853349",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17327": [
-"b52bef2c700102a1",
-"2026-12-24"
+"3dc71279d9ff9635",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17328": [
+"522f0d8c619df17a",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17329": [
+"12d67e57d486ba14",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17330": [
-"b4d29c2623aa24e0",
-"2026-12-24"
+"fb30bb754d762a75",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17331": [
-"79dfcb57b46a3504",
-"2026-12-24"
+"2d8cb213356711ec",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17332": [
+"58a1d6b0dcaed36b",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17333": [
+"cbcaa8790f9d277c",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17335": [
+"36d843652a651bd3",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17336": [
+"f59442fdc10eacfb",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17337": [
+"8be1452df14219c9",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17339": [
+"244537a808a273df",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17340": [
-"7b581fc4a9fd3c4a",
-"2026-12-24"
+"67ea3a00d05ab23d",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17342": [
+"8f444685c2454927",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17343": [
+"68107700f31f4240",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17345": [
-"5ee219b6e7e2c067",
-"2026-12-24"
+"04783d14122993a3",
+"2026-12-27"
 ],
 "https://www.risenergy.kr/app/klass/17346": [
-"27aa320321760ba9",
-"2026-12-24"
+"ccdd5171ed0adba4",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17347": [
+"a4a8b0478d4168fe",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17348": [
+"5451f0c158e5eabd",
+"2026-12-27"
+],
+"https://www.risenergy.kr/app/klass/17349": [
+"1bfe8f77a5a3609a",
+"2026-12-27"
 ]
 }

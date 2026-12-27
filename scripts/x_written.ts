@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   if (r.sections.filter((x) => x.h.includes(kw)).length > 2) bad.push(`${kw}: 키워드 h2 2개 초과`);
   const qh = r.sections.filter((x) => x.h.endsWith('?')).length;
   if (qh < 1 || qh > 2) bad.push(`${kw}: 질문형 절 ${qh}개`);
-  if (r.faq.length !== 5 || new Set(r.faq.map((q) => q.q)).size !== 5) bad.push(`${kw}: FAQ ${r.faq.length}개`);
+  if (r.faq.length < (nw ? 3 : 5) || r.faq.length > 5 || new Set(r.faq.map((q) => q.q)).size !== r.faq.length) bad.push(`${kw}: FAQ ${r.faq.length}개`);
   for (const q of r.faq) { if (q.a.split(/(?<=[.?!])\s+/)[0].length < 14) bad.push(`${kw}: 답 첫 문장 짧음 | ${q.q}`); if (sents(q.a).length < 3) bad.push(`${kw}: 답 3문장 미만 | ${q.q}`); }
   for (const x of r.sections) {
     const ss = sents(x.p);
@@ -44,7 +44,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   }
   const all = [r.lead, r.summary, ...r.sections.map((x) => x.p), ...r.faq.map((q) => q.a)].join(' ');
   const n = all.replace(/\s/g, '').length;
-  if (n < 1700) bad.push(`${kw}: 글자 ${n}`);
+  if (n < (nw ? 1300 : 1700)) bad.push(`${kw}: 글자 ${n}`);
   const kwN = [r.summary, ...r.sections.flatMap((x) => [x.h, x.p]), ...r.faq.flatMap((q) => [q.q, q.a])].join(' ').split(kw).length - 1;
   if (kwN > 20) bad.push(`${kw}: 키워드 ${kwN}회`);
   const ban = (all + r.h1sub + (nw ? r.description : '') + r.sections.map((x) => x.h).join(' ') + r.faq.map((q) => q.q).join(' ')).match(new RegExp(`.{0,12}${BAN.source}.{0,12}`));

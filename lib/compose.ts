@@ -125,7 +125,7 @@ const pageFact = (tag: Tag, P: Place, n: string): string => tag === 'visit'
   : (P.apt && P.apt.oldest !== P.apt.newest ? `${n} 단지의 사용승인 연도는 ${P.apt.oldest}년부터 ${P.apt.newest}년까지 걸쳐 있어, 건물을 지은 때를 알려 주시면 관을 쓴 기간을 감안합니다.`
     : `${n} 건물을 지은 때를 알려 주시면 관 상태를 짐작하는 데 도움이 됩니다.`);
 
-export interface Written { h1sub: string; lead: string; summary: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }
+export interface Written { h1sub: string; desc?: string; lead: string; summary: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }
 export const writtenPath = (slug: string) => path.join(process.cwd(), 'content', 'pages', `${slug}.json`);
 
 // composeOnly = true 면 새 글이 있어도 조합 글을 돌려준다(scripts/x_check.ts 가 5,499쪽 조합 글을 점검할 때)
@@ -185,12 +185,14 @@ export function ray(p: Page, composeOnly = false) {
   const cf = shuffle(COMMON_FAQ.filter((f, i) => !(p.service === '업체' && i === 2)), s, 'cq').slice(0, 2).map((f) => ({ q: f.q(n, w), a: withFact(f.a, f.tag) }));
   const faq = [...sf, ...cf];
 
-  const base = { title, cat: `${p.city}${p.dong ? ` · ${p.dong}` : ''} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), written: false };
+  const base = { title, cat: `${p.city}${p.dong ? ` · ${p.dong}` : ''} · ${svc.name}`, h1sub, lead, summary, facts, sections, faq, svc, description: desc80(p, P), written: false, fresh: false };
   // §5-7: 쪽마다 새로 쓴 글이 있으면 조합 글 대신 싣는다. 형식(title·description·정보 칸)은 그대로
   const wf = writtenPath(p.slug);
   if (composeOnly || !fs.existsSync(wf)) return base;
   const wr = JSON.parse(fs.readFileSync(wf, 'utf8')) as Written;
-  return { ...base, ...wr, title: kwTitle(p.kw, wr.h1sub), written: true };
+  // 새 형식(2026-12-27 사용자 결정): 글에 desc 가 있으면 title = `키워드, 질문? 답`(h1sub 가 `질문? 답`), description = 그 글이 직접 쓴 desc
+  if (wr.desc) return { ...base, ...wr, title: `${p.kw}, ${wr.h1sub}`, description: wr.desc, written: true, fresh: true };
+  return { ...base, ...wr, title: kwTitle(p.kw, wr.h1sub), written: true, fresh: false };
 }
 
 // description 45~80자(§5-3): 키워드 → 같은 곳의 관련 단어 1~2개(같은 분류, 키워드 목록에 있는 것) → 페이지 사실 하나 → 문의 전화.

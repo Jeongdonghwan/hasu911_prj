@@ -11,7 +11,7 @@ const dir = path.join(process.cwd(), 'content', 'pages');
 const sents = (t: string) => t.split(/(?<=[.?!])\s+/).map((x) => x.trim()).filter((x) => x.length > 8);
 const BAN = /(24시|당일|야간|주말|보증|A\/S|무상|무료|환불|0원|만원|%|최저|1위|경력|후기|누수|출발|많이 찾|문의가 많)/;
 const bad: string[] = [];
-const S = new Map<string, Set<string>>(), first = new Map<string, string>(), subs = new Map<string, string>();
+const S = new Map<string, Set<string>>(), first = new Map<string, string>(), subs = new Map<string, string>(), descs = new Map<string, string>();
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const slug = f.replace(/\.json$/, '');
   const p = getAnyPage(slug);
@@ -20,9 +20,15 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const kw = p.kw;
   if (!r.written) { bad.push(`${kw}: 새 글이 실리지 않음`); continue; }
   if (!r.h1sub || subs.has(r.h1sub)) bad.push(`${kw}: h1 수식어 없음·중복 '${r.h1sub}'${subs.has(r.h1sub) ? ` ↔ ${subs.get(r.h1sub)}` : ''}`); subs.set(r.h1sub, kw);
-  if (r.title.length > 40 || !r.title.startsWith(`${kw} ${r.h1sub}`)) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
+  const nw = r.fresh;   // 새 형식(2026-12-27): title = `키워드, 질문? 답` 40자 이하 · description 직접 씀(중복 금지) · 절 4~7
+  if (nw) {
+    if (r.title.length > 40) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
+    if (!/^[^?]{4,}\? [^?]{4,}$/.test(r.h1sub)) bad.push(`${kw}: h1sub 는 '질문? 답' 꼴 | ${r.h1sub}`);
+    if (descs.has(r.description)) bad.push(`${kw}: description 중복 ↔ ${descs.get(r.description)}`); descs.set(r.description, kw);
+    if (/하수대장|010-/.test(r.description)) bad.push(`${kw}: description 에 상호·전화`);
+  } else if (r.title.length > 40 || !r.title.startsWith(`${kw} ${r.h1sub}`)) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
   if (r.description.length < 45 || r.description.length > 80) bad.push(`${kw}: description ${r.description.length}자`);
-  if (r.sections.length < 7 || r.sections.length > 8) bad.push(`${kw}: 절 ${r.sections.length}개`);
+  if (r.sections.length < (nw ? 4 : 7) || r.sections.length > (nw ? 7 : 8)) bad.push(`${kw}: 절 ${r.sections.length}개`);
   if (new Set(r.sections.map((x) => x.h)).size !== r.sections.length) bad.push(`${kw}: 소제목 중복`);
   if (r.sections.filter((x) => x.h.includes(kw)).length > 2) bad.push(`${kw}: 키워드 h2 2개 초과`);
   const qh = r.sections.filter((x) => x.h.endsWith('?')).length;
@@ -41,7 +47,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   if (n < 1700) bad.push(`${kw}: 글자 ${n}`);
   const kwN = [r.summary, ...r.sections.flatMap((x) => [x.h, x.p]), ...r.faq.flatMap((q) => [q.q, q.a])].join(' ').split(kw).length - 1;
   if (kwN > 20) bad.push(`${kw}: 키워드 ${kwN}회`);
-  const ban = (all + r.h1sub + r.sections.map((x) => x.h).join(' ') + r.faq.map((q) => q.q).join(' ')).match(new RegExp(`.{0,12}${BAN.source}.{0,12}`));
+  const ban = (all + r.h1sub + (nw ? r.description : '') + r.sections.map((x) => x.h).join(' ') + r.faq.map((q) => q.q).join(' ')).match(new RegExp(`.{0,12}${BAN.source}.{0,12}`));
   if (ban) bad.push(`${kw}: 쓰지 않는 말 | ${ban[0]}`);
   const ps = sents(all);
   if (new Set(ps).size !== ps.length) bad.push(`${kw}: 한 글 안 같은 문장 | ${ps.find((x, i) => ps.indexOf(x) !== i)}`);

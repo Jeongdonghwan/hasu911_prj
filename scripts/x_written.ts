@@ -11,7 +11,7 @@ const dir = path.join(process.cwd(), 'content', 'pages');
 const sents = (t: string) => t.split(/(?<=[.?!])\s+/).map((x) => x.trim()).filter((x) => x.length > 8);
 const BAN = /(24시|당일|야간|주말|보증|A\/S|무상|무료|환불|0원|만원|%|최저|1위|경력|후기|누수|출발|많이 찾|문의가 많)/;
 const bad: string[] = [];
-const S = new Map<string, Set<string>>(), first = new Map<string, string>(), subs = new Map<string, string>(), descs = new Map<string, string>();
+const S = new Map<string, Set<string>>(), first = new Map<string, string>(), subs = new Map<string, string>(), descs = new Map<string, string>(), NW = new Set<string>();   // NW: 새 형식 글 — 같은 문장 20% 이하(스킬 §5-7 10번)
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const slug = f.replace(/\.json$/, '');
   const p = getAnyPage(slug);
@@ -21,7 +21,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   if (!r.written) { bad.push(`${kw}: 새 글이 실리지 않음`); continue; }
   if (!r.h1sub || subs.has(r.h1sub)) bad.push(`${kw}: h1 수식어 없음·중복 '${r.h1sub}'${subs.has(r.h1sub) ? ` ↔ ${subs.get(r.h1sub)}` : ''}`); subs.set(r.h1sub, kw);
   const nw = r.fresh;   // 새 형식(2026-12-27): title = `키워드, 질문? 답` 40자 이하 · description 직접 씀(중복 금지) · 절 4~7
-  if (nw) {
+  if (nw) { NW.add(kw);
     if (r.title.length > 40) bad.push(`${kw}: title ${r.title.length}자 ${r.title}`);
     if (!/^[^?]{4,}\? [^?]{4,}$/.test(r.h1sub)) bad.push(`${kw}: h1sub 는 '질문? 답' 꼴 | ${r.h1sub}`);
     if (descs.has(r.description)) bad.push(`${kw}: description 중복 ↔ ${descs.get(r.description)}`); descs.set(r.description, kw);
@@ -32,7 +32,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   if (new Set(r.sections.map((x) => x.h)).size !== r.sections.length) bad.push(`${kw}: 소제목 중복`);
   if (r.sections.filter((x) => x.h.includes(kw)).length > 2) bad.push(`${kw}: 키워드 h2 2개 초과`);
   const qh = r.sections.filter((x) => x.h.endsWith('?')).length;
-  if (qh < 1 || qh > 2) bad.push(`${kw}: 질문형 절 ${qh}개`);
+  if (qh < 1 || qh > (nw ? 3 : 2)) bad.push(`${kw}: 질문형 절 ${qh}개`);
   if (r.faq.length < (nw ? 3 : 5) || r.faq.length > 5 || new Set(r.faq.map((q) => q.q)).size !== r.faq.length) bad.push(`${kw}: FAQ ${r.faq.length}개`);
   for (const q of r.faq) { if (q.a.split(/(?<=[.?!])\s+/)[0].length < 14) bad.push(`${kw}: 답 첫 문장 짧음 | ${q.q}`); if (sents(q.a).length < 3) bad.push(`${kw}: 답 3문장 미만 | ${q.q}`); }
   for (const x of r.sections) {
@@ -59,7 +59,7 @@ const ks = [...S.keys()]; let mx = 0;
 for (let i = 0; i < ks.length; i++) for (let k = i + 1; k < ks.length; k++) {
   const a = S.get(ks[i])!, b = S.get(ks[k])!; const same = [...a].filter((x) => b.has(x)).length / Math.min(a.size, b.size);
   mx = Math.max(mx, same);
-  if (same > 0.3) bad.push(`같은 문장 ${(same * 100).toFixed(0)}%: ${ks[i]} ↔ ${ks[k]}`);
+  if (same > (NW.has(ks[i]) && NW.has(ks[k]) ? 0.2 : 0.3)) bad.push(`같은 문장 ${(same * 100).toFixed(0)}%: ${ks[i]} ↔ ${ks[k]}`);
   if (first.get(ks[i]) === first.get(ks[k])) bad.push(`도입 첫 문장 같음: ${ks[i]} ↔ ${ks[k]}`);
 }
 console.log(`새 글 ${ks.length}편 · 쌍 최대 같은 문장 ${(mx * 100).toFixed(0)}%`);
